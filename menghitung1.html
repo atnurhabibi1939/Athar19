@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Luas/Volume</title>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: skyblue;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: skyblue;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: skyblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #87CEEB;
+        }
+
+        .back-btn {
+            background-color: #666;
+        }
+
+        .back-btn:hover {
+            background-color: #555;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        #result.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Hitung Luas/Volume</h1>
+
+        <form id="calcForm">
+            <label for="tipe">Tipe Bangun:</label>
+
+            <select id="tipe">
+                <option value="datar">Datar</option>
+                <option value="ruang">Ruang</option>
+            </select>
+
+            <label for="jenis">Jenis Bangun:</label>
+
+            <select id="jenis">
+                <option value="persegi">Persegi</option>
+                <option value="lingkaran">Lingkaran</option>
+                <option value="segitiga">Segitiga</option>
+                <option value="kubus">Kubus</option>
+                <option value="bola">Bola</option>
+                <option value="balok">Balok</option>
+            </select>
+
+            <div id="inputs"></div>
+
+            <button type="button" onclick="calculate()">Hitung</button>
+
+            <button type="button" class="back-btn" onclick="window.location.href='index.html'">
+                Kembali ke Index
+            </button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculate() {
+            const tipe = document.getElementById('tipe').value;
+            const jenis = document.getElementById('jenis').value;
+            const inputs = document.querySelectorAll('#inputs input');
+
+            let hasil = '';
+
+            if (tipe === 'datar') {
+
+                if (jenis === 'persegi') {
+                    const sisi = parseFloat(inputs[0].value);
+                    hasil = `Luas Persegi: ${sisi * sisi}`;
+
+                } else if (jenis === 'lingkaran') {
+                    const jari = parseFloat(inputs[0].value);
+                    hasil = `Luas Lingkaran: ${Math.PI * jari * jari}`;
+
+                } else if (jenis === 'segitiga') {
+                    const alas = parseFloat(inputs[0].value);
+                    const tinggi = parseFloat(inputs[1].value);
+
+                    hasil = `Luas Segitiga: ${(alas * tinggi) / 2}`;
+                }
+
+            } else if (tipe === 'ruang') {
+
+                if (jenis === 'kubus') {
+                    const sisi = parseFloat(inputs[0].value);
+
+                    hasil = `Volume Kubus: ${sisi * sisi * sisi}`;
+
+                } else if (jenis === 'bola') {
+                    const jari = parseFloat(inputs[0].value);
+
+                    hasil = `Volume Bola: ${(4 / 3) * Math.PI * jari * jari * jari}`;
+
+                } else if (jenis === 'balok') {
+                    const panjang = parseFloat(inputs[0].value);
+                    const lebar = parseFloat(inputs[1].value);
+                    const tinggi = parseFloat(inputs[2].value);
+
+                    hasil = `Volume Balok: ${panjang * lebar * tinggi}`;
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerText = hasil;
+            resultDiv.classList.add('show');
+        }
+
+        // Update input berdasarkan jenis bangun
+        document.getElementById('jenis').addEventListener('change', function () {
+
+            const jenis = this.value;
+            const inputsDiv = document.getElementById('inputs');
+
+            inputsDiv.innerHTML = '';
+
+            if (['persegi', 'lingkaran', 'kubus', 'bola'].includes(jenis)) {
+
+                inputsDiv.innerHTML = `
+                    <label for="val1">Nilai (sisi/jari-jari):</label>
+                    <input type="number" id="val1" step="0.01">
+                `;
+
+            } else if (jenis === 'segitiga') {
+
+                inputsDiv.innerHTML = `
+                    <label for="val1">Alas:</label>
+                    <input type="number" id="val1" step="0.01">
+
+                    <label for="val2">Tinggi:</label>
+                    <input type="number" id="val2" step="0.01">
+                `;
+
+            } else if (jenis === 'balok') {
+
+                inputsDiv.innerHTML = `
+                    <label for="val1">Panjang:</label>
+                    <input type="number" id="val1" step="0.01">
+
+                    <label for="val2">Lebar:</label>
+                    <input type="number" id="val2" step="0.01">
+
+                    <label for="val3">Tinggi:</label>
+                    <input type="number" id="val3" step="0.01">
+                `;
+            }
+        });
+
+        // Trigger awal
+        document.getElementById('jenis')
+            .dispatchEvent(new Event('change'));
+    </script>
+</body>
+</html>

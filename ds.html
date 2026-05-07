@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Sekolah SMK Negeri 1 Purwokerto</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001122 0%, #003366 50%, #005577 100%);
+            margin: 0;
+            padding: 20px;
+            color: #e0e0e0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00ffff;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== BUTTON ===== */
+        .back-wrapper{
+            display:flex;
+            justify-content:center;
+            margin-bottom:30px;
+            position:relative;
+            z-index:1;
+        }
+
+        .back-btn{
+            padding:12px 25px;
+            border:none;
+            border-radius:10px;
+            background:#00ffff;
+            color:#001122;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+            box-shadow:0 0 15px rgba(0,255,255,.5);
+        }
+
+        .back-btn:hover{
+            background:#ff00ff;
+            color:white;
+            transform:scale(1.05);
+            box-shadow:0 0 25px rgba(255,0,255,.7);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bubble {
+            background: rgba(0, 20, 40, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                0 0 20px rgba(0, 255, 255, 0.2);
+            cursor: pointer;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border 0.3s ease;
+            text-align: center;
+            border: 2px solid #00ffff;
+            height: 120px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .bubble:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow:
+                0 8px 16px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(0, 255, 255, 0.4);
+            border-color: #ff00ff;
+        }
+
+        .bubble h3 {
+            margin: 0;
+            font-size: 1.3em;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(0, 20, 40, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow:
+                0 10px 20px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 255, 255, 0.3);
+            text-align: center;
+            border: 2px solid #00ffff;
+            position: relative;
+        }
+
+        .modal-content h2 {
+            margin-top: 0;
+            color: #00ffff;
+            font-size: 2em;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.7);
+        }
+
+        .modal-content p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .modal-content a {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .modal-content a:hover {
+            text-decoration: underline;
+            color: #ff00ff;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #ff00ff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .bubble {
+                padding: 20px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .bubble {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Data Sekolah SMK Negeri 1 Purwokerto</h1>
+
+    <div class="back-wrapper">
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            ⬅ Kembali ke Index
+        </button>
+    </div>
+
+    <div class="container" id="bubbles"></div>
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <span class="close" id="close">&times;</span>
+
+            <h2 id="modal-title"></h2>
+
+            <p id="modal-content"></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // ===== DATA SEKOLAH =====
+        const schoolData = [
+
+            {
+                title: "🏫 Nama Sekolah",
+                content: "SMK NEGERI 1 PURWOKERTO"
+            },
+
+            {
+                title: "📍 Alamat",
+                content: "Jl. DR. Soeparno No.29, Purwokerto Wetan, Kec. Purwokerto Tim., Kabupaten Banyumas, Jawa Tengah 53123"
+            },
+
+            {
+                title: "🎓 Program Keahlian",
+                content: "TJKT, PPLG, DKV, MPLB, PEMASARAN, AKUNTANSI, TEKNOLOGI FARMASI"
+            },
+
+            {
+                title: "👥 Jumlah Siswa",
+                content: "2128 siswa"
+            },
+
+            {
+                title: "🌐 Website",
+                content: "https://smkn1purwokerto.sch.id/"
+            },
+
+            {
+                title: "👨‍🏫 Jumlah Guru",
+                content: "145 guru"
+            },
+
+            {
+                title: "⚽ Ekstrakurikuler",
+                content: "MPK, Osis, Paskibra, Pramuka, PIK R, B.Jepang, Mandarin, SMC English, PKS, PMR, Tari, Tevas, SMC Comlite, Rohkris, Rohis, Mata Lensa, Music, Kappa, SKS, Badminton, Futsal, Panah, Voli, Merpati Putih, PPA"
+            },
+
+            {
+                title: "🏢 Fasilitas",
+                content: "Banyak fasilitas yang tersedia"
+            },
+
+            {
+                title: "👩‍💼 Tenaga Pendidik (TU)",
+                content: "145 guru"
+            },
+
+            {
+                title: "👨‍💼 Kepala Sekolah",
+                content: "Drs. Dani Priya Widada"
+            },
+
+            {
+                title: "👨‍🏫 Kaprodi",
+                content: "Ichsan Romadhona, S.Pd"
+            },
+
+            {
+                title: "👩‍🏫 Wali Kelas",
+                content: "Dwi Prastanti Fajriatun, S.Pd"
+            },
+
+            {
+                title: "👩‍🏫 Guru Wali",
+                content: "Dwi Prastanti Fajriatun, S.Pd"
+            }
+
+        ];
+
+        // ===== MEMBUAT BUBBLE =====
+        function createBubbles() {
+
+            const container = document.getElementById('bubbles');
+
+            schoolData.forEach((item) => {
+
+                const bubble = document.createElement('div');
+
+                bubble.className = 'bubble';
+
+                bubble.innerHTML = `<h3>${item.title}</h3>`;
+
+                bubble.onclick = () => showModal(item.title, item.content);
+
+                container.appendChild(bubble);
+
+            });
+        }
+
+        // ===== TAMPILKAN MODAL =====
+        function showModal(title, content) {
+
+            document.getElementById('modal-title').textContent = title;
+
+            const modalContent =
+                document.getElementById('modal-content');
+
+            if (title === "🌐 Website") {
+
+                modalContent.innerHTML =
+                    `<a href="${content}" target="_blank">${content}</a>`;
+
+            } else {
+
+                modalContent.textContent = content;
+            }
+
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        // ===== TUTUP MODAL =====
+        document.getElementById('close').onclick = () => {
+
+            document.getElementById('modal').style.display = 'none';
+        };
+
+        // ===== KLIK DI LUAR MODAL =====
+        window.onclick = (event) => {
+
+            if (event.target === document.getElementById('modal')) {
+
+                document.getElementById('modal').style.display = 'none';
+            }
+        };
+
+        // ===== INISIALISASI =====
+        createBubbles();
+
+    </script>
+
+</body>
+</html>

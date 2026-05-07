@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Login System</title>
+
+<style>
+*{
+    box-sizing:border-box
+}
+
+/* ===== BASE ===== */
+body{
+    margin:0;
+    height:100vh;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    overflow:hidden;
+    color:#eaffff;
+}
+
+/* ===== CYBER GRID ===== */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(rgba(0,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,.08) 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:gridMove 20s linear infinite;
+    z-index:0;
+}
+
+/* ===== SCANLINE ===== */
+body::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,255,255,.2) 50%,
+        transparent 100%
+    );
+    animation:scan 7s linear infinite;
+    z-index:0;
+}
+
+/* ===== ENERGY ORBS ===== */
+.energy{
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(0,255,255,.4), transparent 70%);
+    filter:blur(40px);
+    animation:pulse 6s ease-in-out infinite;
+    z-index:0;
+}
+
+.energy.one{
+    top:10%;
+    left:5%;
+}
+
+.energy.two{
+    bottom:10%;
+    right:5%;
+    animation-delay:3s;
+}
+
+/* ===== ROTATING RINGS ===== */
+.ring{
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    border:2px dashed rgba(0,255,255,.3);
+    animation:rotate 30s linear infinite;
+    z-index:0;
+}
+
+.ring.small{
+    width:300px;
+    height:300px;
+    animation-direction:reverse;
+}
+
+/* ===== CARD ===== */
+.box{
+    position:relative;
+    z-index:5;
+    width:330px;
+    padding:25px;
+    border-radius:14px;
+    background:rgba(5,15,25,.95);
+    border:1px solid rgba(0,255,255,.4);
+    box-shadow:
+        0 0 25px rgba(0,255,255,.6),
+        inset 0 0 20px rgba(0,255,255,.2);
+}
+
+h3{
+    text-align:center;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff;
+    margin-bottom:20px;
+}
+
+/* ===== FORM ===== */
+label{
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:6px;
+    border:1px solid rgba(0,255,255,.4);
+    background:#000;
+    color:#00ffff;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:0 0 15px #00ffff;
+}
+
+/* ===== BUTTONS ===== */
+.btn-group{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:20px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.proses{
+    background:#00ffff;
+    color:#000;
+}
+
+.reset{
+    background:#ff3b3b;
+    color:#000;
+}
+
+.back{
+    background:#666;
+    color:#fff;
+}
+
+.back:hover{
+    background:#555;
+}
+
+button:hover{
+    box-shadow:0 0 20px currentColor;
+}
+
+/* ===== MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    z-index:10;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:rgba(5,15,25,.95);
+    border:1px solid rgba(0,255,255,.6);
+    box-shadow:0 0 30px rgba(0,255,255,.7);
+    padding:20px;
+    width:300px;
+    border-radius:12px;
+    text-align:center;
+    animation:pop .3s ease;
+}
+
+.success{
+    color:#00ff9c
+}
+
+.error{
+    color:#ff4b4b
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes gridMove{
+    from{
+        background-position:0 0
+    }
+    to{
+        background-position:400px 400px
+    }
+}
+
+@keyframes scan{
+    from{
+        background-position:0 -100%
+    }
+    to{
+        background-position:0 100%
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+        opacity:.6
+    }
+    50%{
+        transform:scale(1.2);
+        opacity:1
+    }
+}
+
+@keyframes rotate{
+    from{
+        transform:rotate(0deg)
+    }
+    to{
+        transform:rotate(360deg)
+    }
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.8);
+        opacity:0
+    }
+    to{
+        transform:scale(1);
+        opacity:1
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="energy one"></div>
+<div class="energy two"></div>
+<div class="ring"></div>
+<div class="ring small"></div>
+
+<div class="box">
+
+    <h3>CYBER LOGIN</h3>
+
+    <label>Username</label>
+    <input type="text" id="username">
+
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <label>Total Bayar (TB)</label>
+    <input type="number" id="total">
+
+    <div class="btn-group">
+
+        <button class="proses" onclick="cekLogin()">
+            Proses
+        </button>
+
+        <button class="reset" onclick="resetForm()">
+            Hapus
+        </button>
+
+        <button class="back" onclick="window.location.href='index.html'">
+            Kembali ke Index
+        </button>
+
+    </div>
+
+</div>
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h4>HASIL</h4>
+
+        <p id="hasil"></p>
+
+        <button class="proses" onclick="tutupModal()">
+            Tutup
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function cekLogin(){
+
+    let u = username.value;
+    let p = password.value;
+    let tb = parseInt(total.value);
+    let h = hasil;
+
+    if(!u || !p || isNaN(tb)){
+
+        h.className = "error";
+        h.innerHTML = "⚠️ Data belum lengkap";
+
+    }else if(u !== "admin"){
+
+        h.className = "error";
+        h.innerHTML = "❌ Username salah";
+
+    }else if(p !== "12345"){
+
+        h.className = "error";
+        h.innerHTML = "❌ Password salah";
+
+    }else{
+
+        let d =
+            tb >= 1000000 ? 20 :
+            tb >= 850000 ? 15 :
+            tb >= 750000 ? 10 :
+            tb >= 500000 ? 5 : 0;
+
+        let bayar = tb - (tb * d / 100);
+
+        h.className = "success";
+
+        h.innerHTML =
+            "✅ Login berhasil<br><br>" +
+            "Total : Rp " + tb + "<br>" +
+            "Diskon : " + d + "%<br>" +
+            "<b>Bayar : Rp " + bayar + "</b>";
+    }
+
+    modal.style.display = "flex";
+}
+
+function tutupModal(){
+    modal.style.display = "none";
+}
+
+function resetForm(){
+
+    username.value = "";
+    password.value = "";
+    total.value = "";
+
+    tutupModal();
+}
+</script>
+
+</body>
+</html>
